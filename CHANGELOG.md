@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.2.1](https://github.com/roquerodrigo/tplink-deco-api/compare/v2.2.0...v2.2.1) (2026-12-08)
+
+### Improvements
+
+- Updated the cryptography dependency to version 51.0.1. ([#97](https://github.com/roquerodrigo/tplink-deco-api/pull/97))
+
 ## [2.2.0](https://github.com/roquerodrigo/tplink-deco-api/compare/v2.1.1...v2.2.0) (2026-11-21)
 
 Adds support for LTE and 5G Deco gateways, LAN IP and Wi-Fi editing, node reboot, and an endpoint capability probe.
