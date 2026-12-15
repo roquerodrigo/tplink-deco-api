@@ -13,6 +13,7 @@ from ._json import get_int, get_str
 from .exceptions import AuthenticationError, DecoError
 from .models.anti_interference import objects
 from .models.tdp_device import DEFAULT_TMP_PORT
+from .services.client_access_service import ClientAccessService
 from .services.eco_service import EcoService
 from .services.mesh_service import MeshService
 from .services.network_optimization_service import NetworkOptimizationService
@@ -89,6 +90,7 @@ class DecoAppClient:
         self._mesh = MeshService(self.request)
         self._wireless = WirelessFeatureService(self.request)
         self._eco = EcoService(self.request)
+        self._clients = ClientAccessService(self.request)
 
     @property
     def optimization(self) -> NetworkOptimizationService:
@@ -109,6 +111,11 @@ class DecoAppClient:
     def eco(self) -> EcoService:
         """LEDs, eco mode and Wi-Fi schedule."""
         return self._eco
+
+    @property
+    def clients(self) -> ClientAccessService:
+        """Client speeds, access control, allow list, leases and notifications."""
+        return self._clients
 
     @property
     def device(self) -> TdpDevice | None:

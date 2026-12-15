@@ -2,20 +2,25 @@
 
 from __future__ import annotations
 
+from .access_control import AccessControl
 from .address_reservation import AddressReservation, AddressReservationTable
+from .allow_list import AllowList
 from .anti_interference import (
     AntiInterferenceBand,
     AntiInterferenceSummary,
     ChannelOptimizationEvent,
     ChannelScore,
 )
+from .app_message import AppMessage
 from .band_channel_width import BandChannelWidth
 from .blocked_client import BlockedClient
 from .channel_availability import ChannelAvailability, ChannelSample
 from .client_device import ClientDevice
+from .client_speed import ClientSpeed
 from .dedicated_backhaul import DedicatedBackhaul
 from .device import Device
 from .device_mode import DeviceMode
+from .dhcp_lease import DhcpLease
 from .dsl_status import DslStatus
 from .eco_mode import EcoMode
 from .endpoint_capability import CapabilityStatus, EndpointCapability
@@ -25,6 +30,7 @@ from .led_settings import LedSettings
 from .log_type import LogType
 from .login_result import LoginResult
 from .mobile_status import MobileStatus
+from .named_client import NamedClient
 from .network_optimization import NetworkOptimizationStatus, NetworkScan, OptimizationItem
 from .network_quality import NetworkQuality
 from .network_totals import NetworkTotals
@@ -52,10 +58,13 @@ from .wps_node import WpsNode
 from .wps_status import WpsStatus
 
 __all__ = [
+    "AccessControl",
     "AddressReservation",
     "AddressReservationTable",
+    "AllowList",
     "AntiInterferenceBand",
     "AntiInterferenceSummary",
+    "AppMessage",
     "BandChannelWidth",
     "BlockedClient",
     "CapabilityStatus",
@@ -64,9 +73,11 @@ __all__ = [
     "ChannelSample",
     "ChannelScore",
     "ClientDevice",
+    "ClientSpeed",
     "DedicatedBackhaul",
     "Device",
     "DeviceMode",
+    "DhcpLease",
     "DslStatus",
     "EcoMode",
     "EndpointCapability",
@@ -81,6 +92,7 @@ __all__ = [
     "LoginResult",
     "MloHost",
     "MobileStatus",
+    "NamedClient",
     "NetworkOptimizationStatus",
     "NetworkQuality",
     "NetworkScan",

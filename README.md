@@ -210,6 +210,7 @@ opcode the app sends.
 |---------|---------|--------|
 | `app.mesh` | `get_devices()` | `Device` |
 | `app.wireless` | `get_beamforming()` / `set_beamforming()`, `get_client_isolation()` / `set_client_isolation()`, `get_channel_limits()` / `set_channel_limits()`, `get_ofdma()` / `set_ofdma()`, `get_dedicated_backhaul()` / `set_dedicated_backhaul()`, `get_coverage_type()` / `set_coverage_type()`, `get_channel_widths()`, `set_band_channel(band, bandwidth=, auto_bandwidth=, channel=, auto_channel=)`, `get_channel_switch_status()`, `get_wps()`, `start_wps()`, `stop_wps()` | `BandChannelWidth`, `OfdmaSettings`, `DedicatedBackhaul`, `WpsStatus`, `WpsNode` |
+| `app.clients` | `get_client_speeds()`, `get_client_speed(mac)`, `get_access_control()` / `set_access_control(mode=, guest_network_access=, new_device_notify=)`, `get_allow_list()`, `allow_client(mac, name, client_type)`, `disallow_client(mac)`, `get_ipv6_clients()`, `get_dhcp_leases()`, `get_messages()` | `ClientSpeed`, `AccessControl`, `AllowList`, `NamedClient`, `DhcpLease`, `AppMessage` |
 | `app.eco` | `get_led()` / `set_led()`, `get_eco_mode()` / `set_eco_mode()`, `get_wifi_schedule()` / `set_wifi_schedule()` | `LedSettings`, `EcoMode`, `WifiSchedule` |
 
 ```python
