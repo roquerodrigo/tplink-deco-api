@@ -8,6 +8,7 @@ from .client_access_service import AccessControlMode, ClientAccessService
 from .client_service import ClientService
 from .device_service import DeviceService
 from .eco_service import EcoService, PowerType, ScheduleMode
+from .firmware_service import FirmwareService, RebootMode
 from .mesh_service import MeshService
 from .network_optimization_service import (
     AntiInterferenceOperation,
@@ -28,11 +29,13 @@ __all__ = [
     "CoverageType",
     "DeviceService",
     "EcoService",
+    "FirmwareService",
     "MeshService",
     "NetworkOptimizationService",
     "NetworkService",
     "OfdmaMode",
     "PowerType",
+    "RebootMode",
     "ScheduleMode",
     "SummaryDate",
     "WifiBand",

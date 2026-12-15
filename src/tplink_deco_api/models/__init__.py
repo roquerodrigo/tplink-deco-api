@@ -12,6 +12,7 @@ from .anti_interference import (
     ChannelScore,
 )
 from .app_message import AppMessage
+from .auto_update import AutoUpdate
 from .band_channel_width import BandChannelWidth
 from .blocked_client import BlockedClient
 from .channel_availability import ChannelAvailability, ChannelSample
@@ -24,6 +25,7 @@ from .dhcp_lease import DhcpLease
 from .dsl_status import DslStatus
 from .eco_mode import EcoMode
 from .endpoint_capability import CapabilityStatus, EndpointCapability
+from .firmware_update import FirmwareUpdate
 from .internet_status import InternetStatus, IpStatus
 from .lan_ip import LanIp
 from .led_settings import LedSettings
@@ -36,10 +38,13 @@ from .network_quality import NetworkQuality
 from .network_totals import NetworkTotals
 from .ofdma_settings import OfdmaSettings
 from .performance import Performance
+from .reboot_schedule import RebootSchedule
 from .signal_level import SignalLevel
 from .system_log_page import SystemLogEntry, SystemLogPage
 from .tdp_device import TdpDevice
 from .time_settings import TimeSettings
+from .upgrade_progress import UpgradeProgress
+from .upgrade_sync import UpgradeSync
 from .wan_info import IpInfo, LanDetails, WanDetails, WanInfo
 from .wifi_schedule import WifiSchedule
 from .wireless_bridge import WirelessBridge
@@ -65,6 +70,7 @@ __all__ = [
     "AntiInterferenceBand",
     "AntiInterferenceSummary",
     "AppMessage",
+    "AutoUpdate",
     "BandChannelWidth",
     "BlockedClient",
     "CapabilityStatus",
@@ -81,6 +87,7 @@ __all__ = [
     "DslStatus",
     "EcoMode",
     "EndpointCapability",
+    "FirmwareUpdate",
     "InternetStatus",
     "IotHost",
     "IpInfo",
@@ -100,11 +107,14 @@ __all__ = [
     "OfdmaSettings",
     "OptimizationItem",
     "Performance",
+    "RebootSchedule",
     "SignalLevel",
     "SystemLogEntry",
     "SystemLogPage",
     "TdpDevice",
     "TimeSettings",
+    "UpgradeProgress",
+    "UpgradeSync",
     "WanDetails",
     "WanInfo",
     "WifiSchedule",

@@ -13,6 +13,7 @@ from tplink_deco_api import (
     ClientAccessService,
     DecoAppClient,
     EcoService,
+    FirmwareService,
     MeshService,
     NetworkOptimizationService,
     TdpDevice,
@@ -178,6 +179,7 @@ def test_feature_services_go_through_the_session() -> None:
         assert isinstance(connected.wireless, WirelessFeatureService)
         assert isinstance(connected.eco, EcoService)
         assert isinstance(connected.clients, ClientAccessService)
+        assert isinstance(connected.firmware, FirmwareService)
         assert connected.mesh.get_devices()[0].device_ip == "192.168.68.11"
         assert connected.wireless.get_beamforming() is True
         assert connected.eco.get_led().enabled is False
