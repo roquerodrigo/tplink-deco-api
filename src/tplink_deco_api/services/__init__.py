@@ -18,6 +18,7 @@ from .network_optimization_service import (
 )
 from .network_service import NetworkService
 from .qos_service import QosMode, QosPriority, QosService
+from .router_service import RouterService
 from .smart_home_service import SmartHomeService
 from .wireless_feature_service import CoverageType, OfdmaMode, WifiBand, WirelessFeatureService
 from .wireless_service import WirelessService
@@ -43,6 +44,7 @@ __all__ = [
     "QosPriority",
     "QosService",
     "RebootMode",
+    "RouterService",
     "ScheduleMode",
     "SmartHomeService",
     "SummaryDate",

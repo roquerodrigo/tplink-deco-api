@@ -206,6 +206,9 @@ given, as the app does. Times of day are minutes after midnight.
 [`docs/protocol/tmp-opcodes.md`](./docs/protocol/tmp-opcodes.md) lists every
 opcode the app sends.
 
+Router-mode services (`app.router`) only take effect when the main Deco
+routes; in access-point mode it answers but ignores them.
+
 | Service | Methods | Models |
 |---------|---------|--------|
 | `app.mesh` | `get_devices()` | `Device` |
@@ -215,6 +218,7 @@ opcode the app sends.
 | `app.qos` | `get_qos()` / `set_qos(mode=, priorities=)`, `get_bandwidth()` / `set_bandwidth(enabled=, downstream=, upstream=)` | `QosSettings`, `BandwidthLimit` |
 | `app.homeshield` | `get_subscription()`, `get_profiles()`, `set_profile_internet_blocked(owner_id, blocked=)`, `add_bonus_time(owner_id, minutes=)`, `get_family_time()`, `start_family_time(minutes=, client_macs=)`, `stop_family_time()`, `get_antivirus()` / `set_antivirus(enabled=)`, `get_protection()` / `set_protection()`, `get_antivirus_allow_list()`, `get_allowed_websites()` | `HomeShieldSubscription`, `ParentalProfiles`, `ParentalProfile`, `FamilyTime`, `ProtectionSettings`, `AntivirusAllowList` |
 | `app.smart_home` | `get_iot_devices()`, `get_spaces()`, `get_scenes()`, `run_scene(scene_id)`, `get_scene_history()`, `get_automations()`, `get_automation_history()`, `get_camera_security()` | `IotDevice`, `Space`, `SmartScene`, `AutomationTask`, `SmartActionRun`, `CameraSecurity` |
+| `app.router` | `get_upnp()` / `set_upnp()`, `get_sip_alg()` / `set_sip_alg()`, `get_smart_dhcp()` / `set_smart_dhcp()`, `get_monthly_report()` / `set_monthly_report()`, `get_dhcp_server()`, `get_port_forwarding()`, `get_ddns()`, `get_static_routes()`, `get_system_routes()`, `get_iptv()`, `get_ipv6_firewall()`, `get_vpn_client()` | `DhcpServer`, `PortForwardingRule`, `DdnsStatus`, `StaticRoutes`, `Route`, `IptvSettings`, `FirewallRule`, `VpnClient` |
 | `app.eco` | `get_led()` / `set_led()`, `get_eco_mode()` / `set_eco_mode()`, `get_wifi_schedule()` / `set_wifi_schedule()` | `LedSettings`, `EcoMode`, `WifiSchedule` |
 
 ```python

@@ -22,18 +22,22 @@ from .camera_security import CameraSecurity
 from .channel_availability import ChannelAvailability, ChannelSample
 from .client_device import ClientDevice
 from .client_speed import ClientSpeed
+from .ddns_status import DdnsStatus
 from .dedicated_backhaul import DedicatedBackhaul
 from .device import Device
 from .device_mode import DeviceMode
 from .dhcp_lease import DhcpLease
+from .dhcp_server import DhcpServer
 from .dsl_status import DslStatus
 from .eco_mode import EcoMode
 from .endpoint_capability import CapabilityStatus, EndpointCapability
 from .family_time import FamilyTime
+from .firewall_rule import FirewallRule
 from .firmware_update import FirmwareUpdate
 from .homeshield_subscription import HomeShieldSubscription
 from .internet_status import InternetStatus, IpStatus
 from .iot_device import IotDevice
+from .iptv_settings import IptvSettings
 from .lan_ip import LanIp
 from .led_settings import LedSettings
 from .log_type import LogType
@@ -47,18 +51,22 @@ from .ofdma_settings import OfdmaSettings
 from .parental_profile import ParentalProfile
 from .parental_profiles import ParentalProfiles
 from .performance import Performance
+from .port_forwarding_rule import PortForwardingRule
 from .protection_settings import ProtectionSettings
 from .qos_settings import QosSettings
 from .reboot_schedule import RebootSchedule
+from .route import Route
 from .signal_level import SignalLevel
 from .smart_action_run import SmartActionRun
 from .smart_scene import SmartScene
 from .space import Space
+from .static_routes import StaticRoutes
 from .system_log_page import SystemLogEntry, SystemLogPage
 from .tdp_device import TdpDevice
 from .time_settings import TimeSettings
 from .upgrade_progress import UpgradeProgress
 from .upgrade_sync import UpgradeSync
+from .vpn_client import VpnClient
 from .wan_info import IpInfo, LanDetails, WanDetails, WanInfo
 from .wifi_schedule import WifiSchedule
 from .wireless_bridge import WirelessBridge
@@ -98,14 +106,17 @@ __all__ = [
     "ChannelScore",
     "ClientDevice",
     "ClientSpeed",
+    "DdnsStatus",
     "DedicatedBackhaul",
     "Device",
     "DeviceMode",
     "DhcpLease",
+    "DhcpServer",
     "DslStatus",
     "EcoMode",
     "EndpointCapability",
     "FamilyTime",
+    "FirewallRule",
     "FirmwareUpdate",
     "HomeShieldSubscription",
     "InternetStatus",
@@ -113,6 +124,7 @@ __all__ = [
     "IotHost",
     "IpInfo",
     "IpStatus",
+    "IptvSettings",
     "LanDetails",
     "LanIp",
     "LedSettings",
@@ -130,19 +142,23 @@ __all__ = [
     "ParentalProfile",
     "ParentalProfiles",
     "Performance",
+    "PortForwardingRule",
     "ProtectionSettings",
     "QosSettings",
     "RebootSchedule",
+    "Route",
     "SignalLevel",
     "SmartActionRun",
     "SmartScene",
     "Space",
+    "StaticRoutes",
     "SystemLogEntry",
     "SystemLogPage",
     "TdpDevice",
     "TimeSettings",
     "UpgradeProgress",
     "UpgradeSync",
+    "VpnClient",
     "WanDetails",
     "WanInfo",
     "WifiSchedule",
