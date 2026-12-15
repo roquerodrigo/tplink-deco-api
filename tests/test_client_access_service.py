@@ -274,3 +274,31 @@ def test_set_client_mesh_needs_a_known_client() -> None:
     service, _ = _service({0x4012: {"client_list": []}})
     with pytest.raises(ValueError, match="Failed to set client mesh: no client"):
         service.set_client_mesh("40:4C:CA:F7:9A:20", enabled=True)
+
+
+def test_set_client_name_sends_the_name_in_base64() -> None:
+    service, sender = _service({0x4012: {"client_list": [_RAW_CLIENT]}})
+    service.set_client_name("40:4C:CA:F7:9A:20", "Bombilla cocina")
+    assert sender.calls[-1] == (
+        0x4013,
+        {"client_list": [{**_RAW_CLIENT, "name": "Qm9tYmlsbGEgY29jaW5h"}]},
+    )
+
+
+def test_set_client_name_strips_surrounding_spaces() -> None:
+    service, sender = _service({0x4012: {"client_list": [_RAW_CLIENT]}})
+    service.set_client_name("40:4C:CA:F7:9A:20", "  Lamp ")
+    assert sender.calls[-1][1] == {"client_list": [{**_RAW_CLIENT, "name": "TGFtcA=="}]}
+
+
+def test_set_client_name_refuses_a_blank_name() -> None:
+    service, sender = _service({0x4012: {"client_list": [_RAW_CLIENT]}})
+    with pytest.raises(ValueError, match="Failed to set client name: the name is empty"):
+        service.set_client_name("40:4C:CA:F7:9A:20", "   ")
+    assert sender.calls == []
+
+
+def test_set_client_name_needs_a_known_client() -> None:
+    service, _ = _service({0x4012: {"client_list": []}})
+    with pytest.raises(ValueError, match="Failed to set client name: no client"):
+        service.set_client_name("40:4C:CA:F7:9A:20", "Lamp")

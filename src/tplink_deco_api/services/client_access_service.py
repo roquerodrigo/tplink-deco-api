@@ -79,6 +79,19 @@ class ClientAccessService:
         entry = self._client_entry(mac, "set client mesh")
         self._send(OPCODE_CLIENT_SET, {"client_list": [{**entry, "client_mesh": enabled}]})
 
+    def set_client_name(self, mac: str, name: str) -> None:
+        """Rename a client on the router, as the Deco app and web page show it.
+
+        Sent like :meth:`set_preferred_deco`: the client's entry with only its
+        name changed, which the router keeps in base64.
+        """
+        clean = name.strip()
+        if not clean:
+            message = "Failed to set client name: the name is empty"
+            raise ValueError(message)
+        entry = self._client_entry(mac, "set client name")
+        self._send(OPCODE_CLIENT_SET, {"client_list": [{**entry, "name": encode_b64(clean)}]})
+
     def _client_entry(self, mac: str, action: str) -> JsonObject:
         """Return the router's own entry for ``mac``, as the app edits it."""
         router_mac = require_mac(mac)
