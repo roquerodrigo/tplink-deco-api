@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 from tests._recording_sender import RecordingSender
 from tplink_deco_api import Device, MeshService
 
@@ -55,3 +57,16 @@ def test_get_devices() -> None:
 
 def test_get_devices_with_an_empty_answer() -> None:
     assert MeshService(RecordingSender()).get_devices() == ()
+
+
+def test_reboot_units() -> None:
+    sender = RecordingSender({0x4016: {"reboot_time": 90}})
+    assert MeshService(sender).reboot(["AAAA", "BBBB"]) == 90
+    assert sender.calls == [
+        (0x4016, {"device_list": [{"device_id": "AAAA"}, {"device_id": "BBBB"}]})
+    ]
+
+
+def test_reboot_needs_a_unit() -> None:
+    with pytest.raises(ValueError, match="Failed to reboot"):
+        MeshService(RecordingSender()).reboot([])
