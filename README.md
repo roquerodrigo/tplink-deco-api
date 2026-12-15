@@ -136,6 +136,67 @@ authenticated, encrypted request to any endpoint and return the decrypted
 that have no typed wrapper yet — the full catalogue is documented in
 [`docs/endpoints/`](./docs/endpoints/README.md).
 
+## Channel optimization — `DecoAppClient`
+
+Recent firmware no longer offers network optimization through the web API.
+The Deco app runs it over its own protocol, TMP, which it tunnels through SSH
+on port 20001 ([`docs/protocol/tmp.md`](./docs/protocol/tmp.md)).
+`DecoAppClient` speaks TMP. Log in with the **TP-Link ID that owns the mesh**:
+its e-mail and its password.
+
+```python
+from tplink_deco_api import DecoAppClient
+
+with DecoAppClient("192.168.68.1", "you@example.com", "password") as app:
+    # Network-quality scan: what the app shows on most current firmware.
+    app.optimization.start_quality_scan()
+    quality = app.optimization.get_network_quality()  # poll while quality.is_scanning
+    if quality.can_optimize:
+        app.optimization.optimize_channels()
+
+    # Older and newer generations, announced as TMP components.
+    if app.supports_anti_interference:    # AI anti-interference (newer firmware)
+        app.optimization.start_anti_interference("scanAndOptimize")
+        summary = app.optimization.get_anti_interference_summary()
+    elif app.supports_network_optimization:  # classic scan → optimize
+        scan = app.optimization.scan()
+        if scan.need_optimize:
+            app.optimization.optimize()
+```
+
+| `app.optimization` method | Component | Returns |
+|---------------------------|-----------|---------|
+| `start_quality_scan()` | — (`avira_scan` in the cloud) | `None` |
+| `get_network_quality()` | — | `NetworkQuality` |
+| `stop_quality_scan()` | — | `None` |
+| `optimize_channels()` | — | `None` |
+| `scan()` | `network_optimization` | `NetworkScan` |
+| `optimize()` | `network_optimization` | `None` |
+| `get_status()` | `network_optimization` | `NetworkOptimizationStatus` |
+| `start_anti_interference(operation)` | `anti_interference` | `None` |
+| `get_anti_interference_summary(date?)` | `anti_interference` | `AntiInterferenceSummary` |
+| `get_channel_availability(date?)` | `anti_interference` | `ChannelAvailability` |
+| `set_auto_optimize(auto_optimize?, period_scan?)` | `anti_interference` | `None` |
+
+The router's own component list is incomplete, so the network-quality
+methods are not gated on it: a router without a feature raises
+`ApiError` with `error_code == -3222`, and the session stays usable.
+
+`operation` is `"scan"`, `"optimize"` or `"scanAndOptimize"`, and `date` is
+`"today"` or `"yesterday"`. Wi-Fi clients may drop for a few seconds while
+the radios change channel.
+
+Some things to know:
+
+- The router locks the account after repeated failed SSH logins, so check
+  the credentials before retrying.
+- A session idle for a few seconds is dropped. Either call `ping()` while you
+  wait or open a new client for each operation.
+- `request(opcode, params)` sends any other TMP opcode raw.
+
+To try it from a shell, run `examples/optimize_channels.py`. It only reads
+unless you pass `--scan`, `--optimize` or `--ai`.
+
 ## Models
 
 Every method returns typed dataclasses — no generic dictionaries.
