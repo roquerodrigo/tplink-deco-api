@@ -229,6 +229,10 @@ with DecoAppClient("192.168.68.1", "you@example.com", "password") as app:
     app.wireless.set_band_channel("band5", channel=36, auto_channel=False)
 ```
 
+A manual channel only works on models whose `get_channel_widths()` lists
+`supported_bandwidths` for the band; others (such as an X20 v3.0 on 1.4.0)
+refuse it with `ApiError`.
+
 ## Models
 
 Every method returns typed dataclasses — no generic dictionaries.

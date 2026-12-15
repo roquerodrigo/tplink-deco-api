@@ -135,6 +135,11 @@ class WirelessFeatureService:
         Pass ``auto_channel=False`` with ``channel`` to fix a channel, or
         ``auto_channel=True`` to hand the choice back to the router. Poll
         :meth:`get_channel_switch_status` to follow the change.
+
+        The app only offers a manual channel when :meth:`get_channel_widths`
+        lists ``supported_bandwidths`` for the band. Without them the router
+        refuses it: an X20 v3.0 on firmware 1.4.0 answers ``ApiError``
+        (``error_code=1``), and its web API refuses the channel too.
         """
         require_choice(band, _BANDS, "set band channel", "band")
         settings = present(
