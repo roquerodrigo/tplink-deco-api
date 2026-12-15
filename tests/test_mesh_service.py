@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from tests._recording_sender import RecordingSender
-from tplink_deco_api import Device, MeshService
+from tplink_deco_api import Device, DeviceSpeed, MeshService
 
 # Shape of an X20 v3.0 (firmware 1.4.0) answer to opcode 0x400F; ids made up.
 _MASTER = {
@@ -70,3 +70,28 @@ def test_reboot_units() -> None:
 def test_reboot_needs_a_unit() -> None:
     with pytest.raises(ValueError, match="Failed to reboot"):
         MeshService(RecordingSender()).reboot([])
+
+
+def test_get_device_speeds() -> None:
+    # Shape of an X20 v3.0 (firmware 1.4.0) answer to opcode 0x422F.
+    sender = RecordingSender(
+        {
+            0x422F: {
+                "device_list_speed": [
+                    {"device_id": "AAAA", "in_hnat": False, "down_speed": 169, "up_speed": 98},
+                    "junk",
+                ]
+            }
+        }
+    )
+    assert MeshService(sender).get_device_speeds(["AAAA", "BBBB"]) == (
+        DeviceSpeed(device_id="AAAA", down_speed=169, up_speed=98),
+    )
+    assert sender.calls == [
+        (0x422F, {"device_list": [{"device_id": "AAAA"}, {"device_id": "BBBB"}]})
+    ]
+
+
+def test_get_device_speeds_needs_a_unit() -> None:
+    with pytest.raises(ValueError, match="Failed to read device speeds"):
+        MeshService(RecordingSender()).get_device_speeds([])

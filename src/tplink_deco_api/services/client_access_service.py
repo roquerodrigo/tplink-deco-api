@@ -8,6 +8,7 @@ from ..models._utils import encode_b64
 from ..models.access_control import AccessControl
 from ..models.allow_list import AllowList
 from ..models.app_message import AppMessage
+from ..models.client_link import ClientLink
 from ..models.client_speed import ClientSpeed
 from ..models.dhcp_lease import DhcpLease
 from ..models.named_client import NamedClient
@@ -15,10 +16,13 @@ from ._request import require_mac
 from ._tmp import as_object, as_objects, present, require_choice, require_fields
 
 if TYPE_CHECKING:
+    from .._json import JsonValue
     from ._tmp import TmpRequestSender
 
 type AccessControlMode = Literal["block_list", "white_list"]
 
+OPCODE_CLIENT_LIST = 0x4012
+OPCODE_CLIENT_SET = 0x4013
 OPCODE_CLIENT_SPEEDS = 0x4014
 OPCODE_CLIENT_SPEED = 0x4015
 OPCODE_MESSAGES = 0x4028
@@ -42,6 +46,41 @@ class ClientAccessService:
 
     def __init__(self, send: TmpRequestSender) -> None:
         self._send = send
+
+    def get_client_links(self) -> tuple[ClientLink, ...]:
+        """Return the Deco unit each online client is attached to, with its signal."""
+        result = as_object(self._send(OPCODE_CLIENT_LIST, None))
+        links = (ClientLink.from_api(item) for item in as_objects(result.get("client_list")))
+        return tuple(link for link in links if link is not None)
+
+    def set_preferred_deco(self, mac: str, device_id: str | None) -> None:
+        """Pin a client to a Deco unit (``Device.device_id``), or ``None`` to let the router choose.
+
+        The app sends the client's whole entry back with only its link
+        priority changed, so this reads the entry first and does the same.
+        """
+        router_mac = require_mac(mac)
+        result = as_object(self._send(OPCODE_CLIENT_LIST, None))
+        entry = next(
+            (
+                item
+                for item in as_objects(result.get("client_list"))
+                if item.get("mac") == router_mac
+            ),
+            None,
+        )
+        if entry is None:
+            message = f"Failed to set preferred Deco: no client {mac} on the router"
+            raise ValueError(message)
+        priority: dict[str, JsonValue] = {
+            key: value
+            for key, value in as_object(entry.get("link_priority")).items()
+            if key != "device_id"
+        }
+        priority["device_auto"] = device_id is None
+        if device_id is not None:
+            priority["device_id"] = device_id
+        self._send(OPCODE_CLIENT_SET, {"client_list": [{**entry, "link_priority": priority}]})
 
     def get_client_speeds(self) -> tuple[ClientSpeed, ...]:
         """Return the current speed of every online client."""

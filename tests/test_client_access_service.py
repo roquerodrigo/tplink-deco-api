@@ -10,6 +10,7 @@ from tplink_deco_api import (
     AllowList,
     AppMessage,
     ClientAccessService,
+    ClientLink,
     ClientSpeed,
     DhcpLease,
     NamedClient,
@@ -163,3 +164,100 @@ def test_empty_answers() -> None:
     assert service.get_dhcp_leases() == ()
     assert service.get_ipv6_clients() == ()
     assert service.get_allow_list() == AllowList(clients=(), max_count=0)
+
+
+def test_get_client_links() -> None:
+    # Shape of an X20 v3.0 (firmware 1.4.0) answer to opcode 0x4012.
+    service, sender = _service(
+        {
+            0x4012: {
+                "client_list": [
+                    {
+                        "mac": "40-4C-CA-F7-9A-20",
+                        "wire_type": "wireless",
+                        "online": True,
+                        "linked_device_info": {
+                            "device_id": "AAAA",
+                            "connection_type": ["band2_4"],
+                            "signal_level": {"band5": 0, "band2_4": 3},
+                            "signal_strength": {"band5": 0, "band2_4": -54},
+                        },
+                    },
+                    {
+                        "mac": "AA-BB-CC-DD-EE-FF",
+                        "wire_type": "wired",
+                        "online": True,
+                        "link_priority": {
+                            "band_auto": True,
+                            "device_auto": False,
+                            "device_id": "AAAA",
+                        },
+                        "linked_device_info": {"device_id": "BBBB", "connection_type": []},
+                    },
+                    {"mac": "AA-BB-CC-DD-EE-01", "online": False},
+                ]
+            }
+        }
+    )
+    assert service.get_client_links() == (
+        ClientLink(
+            mac="40:4C:CA:F7:9A:20",
+            device_id="AAAA",
+            band="band2_4",
+            signal_strength=-54,
+            signal_level=3,
+            preferred_device_id=None,
+        ),
+        ClientLink(
+            mac="AA:BB:CC:DD:EE:FF",
+            device_id="BBBB",
+            band=None,
+            signal_strength=None,
+            signal_level=None,
+            preferred_device_id="AAAA",
+        ),
+    )
+    assert sender.calls == [(0x4012, None)]
+
+
+_RAW_CLIENT = {
+    "mac": "40-4C-CA-F7-9A-20",
+    "name": "UGhvbmU=",
+    "client_type": "phone",
+    "link_priority": {"band_auto": True, "device_auto": True},
+}
+
+
+def test_set_preferred_deco_sends_the_client_back() -> None:
+    service, sender = _service({0x4012: {"client_list": [_RAW_CLIENT]}})
+    service.set_preferred_deco("40:4c:ca:f7:9a:20", "AAAA")
+    assert sender.calls[-1] == (
+        0x4013,
+        {
+            "client_list": [
+                {
+                    "mac": "40-4C-CA-F7-9A-20",
+                    "name": "UGhvbmU=",
+                    "client_type": "phone",
+                    "link_priority": {"band_auto": True, "device_auto": False, "device_id": "AAAA"},
+                }
+            ]
+        },
+    )
+
+
+def test_clear_preferred_deco() -> None:
+    pinned = {
+        **_RAW_CLIENT,
+        "link_priority": {"band_auto": True, "device_auto": False, "device_id": "AAAA"},
+    }
+    service, sender = _service({0x4012: {"client_list": [pinned]}})
+    service.set_preferred_deco("40:4C:CA:F7:9A:20", None)
+    sent = sender.calls[-1][1]["client_list"][0]["link_priority"]  # type: ignore[index]
+    assert sent == {"band_auto": True, "device_auto": True}
+
+
+def test_set_preferred_deco_needs_a_known_client() -> None:
+    service, _ = _service({0x4012: {"client_list": []}})
+    with pytest.raises(ValueError, match="Failed to set preferred Deco: no client"):
+        service.set_preferred_deco("40:4C:CA:F7:9A:20", "AAAA")

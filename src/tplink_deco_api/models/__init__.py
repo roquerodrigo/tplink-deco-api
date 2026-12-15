@@ -21,11 +21,13 @@ from .blocked_client import BlockedClient
 from .camera_security import CameraSecurity
 from .channel_availability import ChannelAvailability, ChannelSample
 from .client_device import ClientDevice
+from .client_link import ClientLink
 from .client_speed import ClientSpeed
 from .ddns_status import DdnsStatus
 from .dedicated_backhaul import DedicatedBackhaul
 from .device import Device
 from .device_mode import DeviceMode
+from .device_speed import DeviceSpeed
 from .dhcp_lease import DhcpLease
 from .dhcp_server import DhcpServer
 from .dsl_status import DslStatus
@@ -105,11 +107,13 @@ __all__ = [
     "ChannelSample",
     "ChannelScore",
     "ClientDevice",
+    "ClientLink",
     "ClientSpeed",
     "DdnsStatus",
     "DedicatedBackhaul",
     "Device",
     "DeviceMode",
+    "DeviceSpeed",
     "DhcpLease",
     "DhcpServer",
     "DslStatus",
