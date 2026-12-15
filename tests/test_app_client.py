@@ -11,9 +11,12 @@ from tests._tmp_wire import FakeRouter, json_router
 from tplink_deco_api import (
     AuthenticationError,
     DecoAppClient,
+    EcoService,
+    MeshService,
     NetworkOptimizationService,
     TdpDevice,
     TransportError,
+    WirelessFeatureService,
 )
 
 _EMAIL = "someone@example.com"
@@ -157,3 +160,22 @@ def test_rejects_blank_credentials() -> None:
         DecoAppClient("h", "", "pw")
     with pytest.raises(ValueError, match="password"):
         DecoAppClient("h", _EMAIL, "")
+
+
+def test_feature_services_go_through_the_session() -> None:
+    router = json_router(
+        {
+            0x4001: {},
+            0x400F: {"device_list": [{"ip": "192.168.68.11", "role": "master"}]},
+            0x421B: {"enable": True},
+            0x401A: {"enable": False},
+        }
+    )
+    client, _ = _client(router, _device())
+    with client as connected:
+        assert isinstance(connected.mesh, MeshService)
+        assert isinstance(connected.wireless, WirelessFeatureService)
+        assert isinstance(connected.eco, EcoService)
+        assert connected.mesh.get_devices()[0].device_ip == "192.168.68.11"
+        assert connected.wireless.get_beamforming() is True
+        assert connected.eco.get_led().enabled is False

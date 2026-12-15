@@ -13,7 +13,10 @@ from ._json import get_int, get_str
 from .exceptions import AuthenticationError, DecoError
 from .models.anti_interference import objects
 from .models.tdp_device import DEFAULT_TMP_PORT
+from .services.eco_service import EcoService
+from .services.mesh_service import MeshService
 from .services.network_optimization_service import NetworkOptimizationService
+from .services.wireless_feature_service import WirelessFeatureService
 from .tmp.session import TmpSession
 from .tmp.ssh import open_ssh_stream, ssh_username
 from .tmp.tdp import discover
@@ -83,11 +86,29 @@ class DecoAppClient:
         self._device: TdpDevice | None = None
         self._components: Mapping[str, int] = MappingProxyType({})
         self._optimization = NetworkOptimizationService(self.request)
+        self._mesh = MeshService(self.request)
+        self._wireless = WirelessFeatureService(self.request)
+        self._eco = EcoService(self.request)
 
     @property
     def optimization(self) -> NetworkOptimizationService:
         """Scan channels and optimize the mesh."""
         return self._optimization
+
+    @property
+    def mesh(self) -> MeshService:
+        """The mesh's Deco units."""
+        return self._mesh
+
+    @property
+    def wireless(self) -> WirelessFeatureService:
+        """Radio settings: channel and width, beamforming, OFDMA, backhaul, WPS."""
+        return self._wireless
+
+    @property
+    def eco(self) -> EcoService:
+        """LEDs, eco mode and Wi-Fi schedule."""
+        return self._eco
 
     @property
     def device(self) -> TdpDevice | None:

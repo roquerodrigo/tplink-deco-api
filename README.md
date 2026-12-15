@@ -197,6 +197,29 @@ Some things to know:
 To try it from a shell, run `examples/optimize_channels.py`. It only reads
 unless you pass `--scan`, `--optimize` or `--ai`.
 
+### Other app-only features
+
+`DecoAppClient` also covers what the app does over TMP and the web API does
+not (on an X20 v3.0, firmware 1.4.0, the web API answers those forms with an
+error or HTTP 404). Setters take keyword arguments and send only the fields
+given, as the app does. Times of day are minutes after midnight.
+[`docs/protocol/tmp-opcodes.md`](./docs/protocol/tmp-opcodes.md) lists every
+opcode the app sends.
+
+| Service | Methods | Models |
+|---------|---------|--------|
+| `app.mesh` | `get_devices()` | `Device` |
+| `app.wireless` | `get_beamforming()` / `set_beamforming()`, `get_client_isolation()` / `set_client_isolation()`, `get_channel_limits()` / `set_channel_limits()`, `get_ofdma()` / `set_ofdma()`, `get_dedicated_backhaul()` / `set_dedicated_backhaul()`, `get_coverage_type()` / `set_coverage_type()`, `get_channel_widths()`, `set_band_channel(band, bandwidth=, auto_bandwidth=, channel=, auto_channel=)`, `get_channel_switch_status()`, `get_wps()`, `start_wps()`, `stop_wps()` | `BandChannelWidth`, `OfdmaSettings`, `DedicatedBackhaul`, `WpsStatus`, `WpsNode` |
+| `app.eco` | `get_led()` / `set_led()`, `get_eco_mode()` / `set_eco_mode()`, `get_wifi_schedule()` / `set_wifi_schedule()` | `LedSettings`, `EcoMode`, `WifiSchedule` |
+
+```python
+with DecoAppClient("192.168.68.1", "you@example.com", "password") as app:
+    for unit in app.mesh.get_devices():
+        print(unit.nickname, unit.device_ip, unit.inet_status)
+    app.eco.set_led(night_mode=True, night_start=23 * 60, night_end=7 * 60)
+    app.wireless.set_band_channel("band5", channel=36, auto_channel=False)
+```
+
 ## Models
 
 Every method returns typed dataclasses — no generic dictionaries.

@@ -6,12 +6,15 @@ from .address_reservation_service import AddressReservationService
 from .capability_service import CapabilityService
 from .client_service import ClientService
 from .device_service import DeviceService
+from .eco_service import EcoService, PowerType, ScheduleMode
+from .mesh_service import MeshService
 from .network_optimization_service import (
     AntiInterferenceOperation,
     NetworkOptimizationService,
     SummaryDate,
 )
 from .network_service import NetworkService
+from .wireless_feature_service import CoverageType, OfdmaMode, WifiBand, WirelessFeatureService
 from .wireless_service import WirelessService
 
 __all__ = [
@@ -19,9 +22,17 @@ __all__ = [
     "AntiInterferenceOperation",
     "CapabilityService",
     "ClientService",
+    "CoverageType",
     "DeviceService",
+    "EcoService",
+    "MeshService",
     "NetworkOptimizationService",
     "NetworkService",
+    "OfdmaMode",
+    "PowerType",
+    "ScheduleMode",
     "SummaryDate",
+    "WifiBand",
+    "WirelessFeatureService",
     "WirelessService",
 ]
