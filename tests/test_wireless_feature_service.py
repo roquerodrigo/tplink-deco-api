@@ -8,6 +8,7 @@ from tests._recording_sender import RecordingSender
 from tplink_deco_api import (
     BandChannelWidth,
     DedicatedBackhaul,
+    IotNetwork,
     OfdmaSettings,
     WirelessFeatureService,
     WpsNode,
@@ -194,3 +195,31 @@ def test_start_and_stop_wps() -> None:
         (0x4216, {"enable": True, "wps_list": [{"device_id": "AAAA"}]}),
         (0x4216, {"enable": False}),
     ]
+
+
+# Shape of an X20 v3.0 (firmware 1.4.0) answer to opcode 0x4009, credentials left out.
+_WIRELESS = {
+    "band2_4": {"host": {"enable": True}, "iot": {"enable": True, "encryption_mode": "wpa2+wpa"}},
+    "band5_1": {"host": {"enable": True}, "iot": {"enable": False}},
+    "band6": {"host": {"enable": True}},
+    "is_eg": False,
+}
+
+
+def test_get_iot_network() -> None:
+    service, sender = _service({0x4009: _WIRELESS})
+    network = service.get_iot_network()
+    assert network == IotNetwork(band2_4=True, band5=False, band5_2=None, band6=None)
+    assert network.enabled is True
+    assert sender.calls == [(0x4009, None)]
+    assert IotNetwork(band2_4=False, band5=None, band5_2=None, band6=None).enabled is False
+
+
+def test_set_iot_network_sends_only_the_given_bands() -> None:
+    service, sender = _service()
+    service.set_iot_network(band2_4=True, band5=False)
+    assert sender.calls == [
+        (0x4008, {"band2_4": {"iot": {"enable": True}}, "band5_1": {"iot": {"enable": False}}})
+    ]
+    with pytest.raises(ValueError, match="Failed to set IoT network"):
+        service.set_iot_network()

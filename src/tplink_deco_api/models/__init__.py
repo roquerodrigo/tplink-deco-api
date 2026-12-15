@@ -39,6 +39,7 @@ from .firmware_update import FirmwareUpdate
 from .homeshield_subscription import HomeShieldSubscription
 from .internet_status import InternetStatus, IpStatus
 from .iot_device import IotDevice
+from .iot_network import IotNetwork
 from .iptv_settings import IptvSettings
 from .lan_ip import LanIp
 from .led_settings import LedSettings
@@ -126,6 +127,7 @@ __all__ = [
     "InternetStatus",
     "IotDevice",
     "IotHost",
+    "IotNetwork",
     "IpInfo",
     "IpStatus",
     "IptvSettings",

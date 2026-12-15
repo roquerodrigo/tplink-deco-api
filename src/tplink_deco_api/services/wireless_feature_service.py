@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Literal
 from .._json import get_bool, get_str
 from ..models.band_channel_width import BandChannelWidth
 from ..models.dedicated_backhaul import DedicatedBackhaul
+from ..models.iot_network import IotNetwork
 from ..models.ofdma_settings import OfdmaSettings
 from ..models.wps_status import WpsStatus
 from ._tmp import as_object, present, require_choice, require_fields
@@ -21,6 +22,8 @@ type WifiBand = Literal["band2_4", "band5", "band5_2", "band6", "band6_2"]
 type CoverageType = Literal["auto", "horizontal", "vertical"]
 type OfdmaMode = Literal["ofdma", "ofdma_mumimo"]
 
+OPCODE_WIRELESS_SET = 0x4008
+OPCODE_WIRELESS_GET = 0x4009
 OPCODE_BEAMFORMING_GET = 0x421B
 OPCODE_BEAMFORMING_SET = 0x421C
 OPCODE_WPS_GET = 0x4215
@@ -154,6 +157,30 @@ class WirelessFeatureService:
     def get_channel_switch_status(self) -> str:
         """Return the state of the last channel change (``success`` when done)."""
         return get_str(as_object(self._send(OPCODE_CHANNEL_SWITCH_STATUS, None)), "status")
+
+    def get_iot_network(self) -> IotNetwork:
+        """Return which bands broadcast the IoT network."""
+        return IotNetwork.from_api(as_object(self._send(OPCODE_WIRELESS_GET, None)))
+
+    def set_iot_network(
+        self,
+        *,
+        band2_4: bool | None = None,
+        band5: bool | None = None,
+        band5_2: bool | None = None,
+        band6: bool | None = None,
+    ) -> None:
+        """Turn the IoT network on or off on each band given.
+
+        Smart-home devices mostly use 2.4 GHz; the app turns that band on
+        when the IoT network is switched on.
+        """
+        bands = present(band2_4=band2_4, band5_1=band5, band5_2=band5_2, band6=band6)
+        require_fields(bands, "set IoT network")
+        self._send(
+            OPCODE_WIRELESS_SET,
+            {band: {"iot": {"enable": enabled}} for band, enabled in bands.items()},
+        )
 
     def get_wps(self) -> WpsStatus:
         """Return the WPS state of every unit."""
