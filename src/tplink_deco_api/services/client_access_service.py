@@ -16,7 +16,7 @@ from ._request import require_mac
 from ._tmp import as_object, as_objects, present, require_choice, require_fields
 
 if TYPE_CHECKING:
-    from .._json import JsonValue
+    from .._json import JsonObject, JsonValue
     from ._tmp import TmpRequestSender
 
 type AccessControlMode = Literal["block_list", "white_list"]
@@ -59,6 +59,28 @@ class ClientAccessService:
         The app sends the client's whole entry back with only its link
         priority changed, so this reads the entry first and does the same.
         """
+        entry = self._client_entry(mac, "set preferred Deco")
+        priority: dict[str, JsonValue] = {
+            key: value
+            for key, value in as_object(entry.get("link_priority")).items()
+            if key != "device_id"
+        }
+        priority["device_auto"] = device_id is None
+        if device_id is not None:
+            priority["device_id"] = device_id
+        self._send(OPCODE_CLIENT_SET, {"client_list": [{**entry, "link_priority": priority}]})
+
+    def set_client_mesh(self, mac: str, *, enabled: bool) -> None:
+        """Let a client roam between Deco units, or keep it on the one it joined.
+
+        Sent like :meth:`set_preferred_deco`: the client's entry with only
+        ``client_mesh`` changed.
+        """
+        entry = self._client_entry(mac, "set client mesh")
+        self._send(OPCODE_CLIENT_SET, {"client_list": [{**entry, "client_mesh": enabled}]})
+
+    def _client_entry(self, mac: str, action: str) -> JsonObject:
+        """Return the router's own entry for ``mac``, as the app edits it."""
         router_mac = require_mac(mac)
         result = as_object(self._send(OPCODE_CLIENT_LIST, None))
         entry = next(
@@ -70,17 +92,9 @@ class ClientAccessService:
             None,
         )
         if entry is None:
-            message = f"Failed to set preferred Deco: no client {mac} on the router"
+            message = f"Failed to {action}: no client {mac} on the router"
             raise ValueError(message)
-        priority: dict[str, JsonValue] = {
-            key: value
-            for key, value in as_object(entry.get("link_priority")).items()
-            if key != "device_id"
-        }
-        priority["device_auto"] = device_id is None
-        if device_id is not None:
-            priority["device_id"] = device_id
-        self._send(OPCODE_CLIENT_SET, {"client_list": [{**entry, "link_priority": priority}]})
+        return entry
 
     def get_client_speeds(self) -> tuple[ClientSpeed, ...]:
         """Return the current speed of every online client."""

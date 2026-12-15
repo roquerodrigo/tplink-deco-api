@@ -261,3 +261,16 @@ def test_set_preferred_deco_needs_a_known_client() -> None:
     service, _ = _service({0x4012: {"client_list": []}})
     with pytest.raises(ValueError, match="Failed to set preferred Deco: no client"):
         service.set_preferred_deco("40:4C:CA:F7:9A:20", "AAAA")
+
+
+def test_set_client_mesh_sends_the_client_back() -> None:
+    raw = {**_RAW_CLIENT, "client_mesh": True}
+    service, sender = _service({0x4012: {"client_list": [raw]}})
+    service.set_client_mesh("40:4C:CA:F7:9A:20", enabled=False)
+    assert sender.calls[-1] == (0x4013, {"client_list": [{**raw, "client_mesh": False}]})
+
+
+def test_set_client_mesh_needs_a_known_client() -> None:
+    service, _ = _service({0x4012: {"client_list": []}})
+    with pytest.raises(ValueError, match="Failed to set client mesh: no client"):
+        service.set_client_mesh("40:4C:CA:F7:9A:20", enabled=True)
