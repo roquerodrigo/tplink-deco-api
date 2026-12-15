@@ -9,6 +9,7 @@ from .client_service import ClientService
 from .device_service import DeviceService
 from .eco_service import EcoService, PowerType, ScheduleMode
 from .firmware_service import FirmwareService, RebootMode
+from .homeshield_service import HomeShieldService
 from .mesh_service import MeshService
 from .network_optimization_service import (
     AntiInterferenceOperation,
@@ -16,6 +17,7 @@ from .network_optimization_service import (
     SummaryDate,
 )
 from .network_service import NetworkService
+from .qos_service import QosMode, QosPriority, QosService
 from .wireless_feature_service import CoverageType, OfdmaMode, WifiBand, WirelessFeatureService
 from .wireless_service import WirelessService
 
@@ -30,11 +32,15 @@ __all__ = [
     "DeviceService",
     "EcoService",
     "FirmwareService",
+    "HomeShieldService",
     "MeshService",
     "NetworkOptimizationService",
     "NetworkService",
     "OfdmaMode",
     "PowerType",
+    "QosMode",
+    "QosPriority",
+    "QosService",
     "RebootMode",
     "ScheduleMode",
     "SummaryDate",

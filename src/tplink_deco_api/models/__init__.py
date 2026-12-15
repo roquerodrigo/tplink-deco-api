@@ -11,9 +11,11 @@ from .anti_interference import (
     ChannelOptimizationEvent,
     ChannelScore,
 )
+from .antivirus_allow_list import AntivirusAllowList
 from .app_message import AppMessage
 from .auto_update import AutoUpdate
 from .band_channel_width import BandChannelWidth
+from .bandwidth_limit import BandwidthLimit
 from .blocked_client import BlockedClient
 from .channel_availability import ChannelAvailability, ChannelSample
 from .client_device import ClientDevice
@@ -25,7 +27,9 @@ from .dhcp_lease import DhcpLease
 from .dsl_status import DslStatus
 from .eco_mode import EcoMode
 from .endpoint_capability import CapabilityStatus, EndpointCapability
+from .family_time import FamilyTime
 from .firmware_update import FirmwareUpdate
+from .homeshield_subscription import HomeShieldSubscription
 from .internet_status import InternetStatus, IpStatus
 from .lan_ip import LanIp
 from .led_settings import LedSettings
@@ -37,7 +41,11 @@ from .network_optimization import NetworkOptimizationStatus, NetworkScan, Optimi
 from .network_quality import NetworkQuality
 from .network_totals import NetworkTotals
 from .ofdma_settings import OfdmaSettings
+from .parental_profile import ParentalProfile
+from .parental_profiles import ParentalProfiles
 from .performance import Performance
+from .protection_settings import ProtectionSettings
+from .qos_settings import QosSettings
 from .reboot_schedule import RebootSchedule
 from .signal_level import SignalLevel
 from .system_log_page import SystemLogEntry, SystemLogPage
@@ -69,9 +77,11 @@ __all__ = [
     "AllowList",
     "AntiInterferenceBand",
     "AntiInterferenceSummary",
+    "AntivirusAllowList",
     "AppMessage",
     "AutoUpdate",
     "BandChannelWidth",
+    "BandwidthLimit",
     "BlockedClient",
     "CapabilityStatus",
     "ChannelAvailability",
@@ -87,7 +97,9 @@ __all__ = [
     "DslStatus",
     "EcoMode",
     "EndpointCapability",
+    "FamilyTime",
     "FirmwareUpdate",
+    "HomeShieldSubscription",
     "InternetStatus",
     "IotHost",
     "IpInfo",
@@ -106,7 +118,11 @@ __all__ = [
     "NetworkTotals",
     "OfdmaSettings",
     "OptimizationItem",
+    "ParentalProfile",
+    "ParentalProfiles",
     "Performance",
+    "ProtectionSettings",
+    "QosSettings",
     "RebootSchedule",
     "SignalLevel",
     "SystemLogEntry",

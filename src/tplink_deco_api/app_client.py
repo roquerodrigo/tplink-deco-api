@@ -16,8 +16,10 @@ from .models.tdp_device import DEFAULT_TMP_PORT
 from .services.client_access_service import ClientAccessService
 from .services.eco_service import EcoService
 from .services.firmware_service import FirmwareService
+from .services.homeshield_service import HomeShieldService
 from .services.mesh_service import MeshService
 from .services.network_optimization_service import NetworkOptimizationService
+from .services.qos_service import QosService
 from .services.wireless_feature_service import WirelessFeatureService
 from .tmp.session import TmpSession
 from .tmp.ssh import open_ssh_stream, ssh_username
@@ -93,6 +95,8 @@ class DecoAppClient:
         self._eco = EcoService(self.request)
         self._clients = ClientAccessService(self.request)
         self._firmware = FirmwareService(self.request)
+        self._qos = QosService(self.request)
+        self._homeshield = HomeShieldService(self.request)
 
     @property
     def optimization(self) -> NetworkOptimizationService:
@@ -123,6 +127,16 @@ class DecoAppClient:
     def firmware(self) -> FirmwareService:
         """Firmware updates, automatic updates and the reboot schedule."""
         return self._firmware
+
+    @property
+    def qos(self) -> QosService:
+        """QoS mode, priorities and line bandwidth."""
+        return self._qos
+
+    @property
+    def homeshield(self) -> HomeShieldService:
+        """Parental-control profiles, family time and antivirus."""
+        return self._homeshield
 
     @property
     def device(self) -> TdpDevice | None:
