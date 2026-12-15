@@ -20,6 +20,7 @@ from .services.homeshield_service import HomeShieldService
 from .services.mesh_service import MeshService
 from .services.network_optimization_service import NetworkOptimizationService
 from .services.qos_service import QosService
+from .services.smart_home_service import SmartHomeService
 from .services.wireless_feature_service import WirelessFeatureService
 from .tmp.session import TmpSession
 from .tmp.ssh import open_ssh_stream, ssh_username
@@ -97,6 +98,7 @@ class DecoAppClient:
         self._firmware = FirmwareService(self.request)
         self._qos = QosService(self.request)
         self._homeshield = HomeShieldService(self.request)
+        self._smart_home = SmartHomeService(self.request)
 
     @property
     def optimization(self) -> NetworkOptimizationService:
@@ -137,6 +139,11 @@ class DecoAppClient:
     def homeshield(self) -> HomeShieldService:
         """Parental-control profiles, family time and antivirus."""
         return self._homeshield
+
+    @property
+    def smart_home(self) -> SmartHomeService:
+        """Smart-home devices, spaces, scenes and automations."""
+        return self._smart_home
 
     @property
     def device(self) -> TdpDevice | None:

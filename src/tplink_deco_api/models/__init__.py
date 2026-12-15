@@ -14,9 +14,11 @@ from .anti_interference import (
 from .antivirus_allow_list import AntivirusAllowList
 from .app_message import AppMessage
 from .auto_update import AutoUpdate
+from .automation_task import AutomationTask
 from .band_channel_width import BandChannelWidth
 from .bandwidth_limit import BandwidthLimit
 from .blocked_client import BlockedClient
+from .camera_security import CameraSecurity
 from .channel_availability import ChannelAvailability, ChannelSample
 from .client_device import ClientDevice
 from .client_speed import ClientSpeed
@@ -31,6 +33,7 @@ from .family_time import FamilyTime
 from .firmware_update import FirmwareUpdate
 from .homeshield_subscription import HomeShieldSubscription
 from .internet_status import InternetStatus, IpStatus
+from .iot_device import IotDevice
 from .lan_ip import LanIp
 from .led_settings import LedSettings
 from .log_type import LogType
@@ -48,6 +51,9 @@ from .protection_settings import ProtectionSettings
 from .qos_settings import QosSettings
 from .reboot_schedule import RebootSchedule
 from .signal_level import SignalLevel
+from .smart_action_run import SmartActionRun
+from .smart_scene import SmartScene
+from .space import Space
 from .system_log_page import SystemLogEntry, SystemLogPage
 from .tdp_device import TdpDevice
 from .time_settings import TimeSettings
@@ -80,9 +86,11 @@ __all__ = [
     "AntivirusAllowList",
     "AppMessage",
     "AutoUpdate",
+    "AutomationTask",
     "BandChannelWidth",
     "BandwidthLimit",
     "BlockedClient",
+    "CameraSecurity",
     "CapabilityStatus",
     "ChannelAvailability",
     "ChannelOptimizationEvent",
@@ -101,6 +109,7 @@ __all__ = [
     "FirmwareUpdate",
     "HomeShieldSubscription",
     "InternetStatus",
+    "IotDevice",
     "IotHost",
     "IpInfo",
     "IpStatus",
@@ -125,6 +134,9 @@ __all__ = [
     "QosSettings",
     "RebootSchedule",
     "SignalLevel",
+    "SmartActionRun",
+    "SmartScene",
+    "Space",
     "SystemLogEntry",
     "SystemLogPage",
     "TdpDevice",

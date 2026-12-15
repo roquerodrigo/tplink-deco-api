@@ -214,6 +214,7 @@ opcode the app sends.
 | `app.firmware` | `get_firmware_updates()`, `start_firmware_upgrade()`, `get_upgrade_progress()`, `get_upgrade_sync()`, `get_auto_update()` / `set_auto_update(enabled=, start=, end=)`, `get_reboot_schedule()` / `set_reboot_schedule(enabled=, mode=, time=, day=)` | `FirmwareUpdate`, `UpgradeProgress`, `UpgradeSync`, `AutoUpdate`, `RebootSchedule` |
 | `app.qos` | `get_qos()` / `set_qos(mode=, priorities=)`, `get_bandwidth()` / `set_bandwidth(enabled=, downstream=, upstream=)` | `QosSettings`, `BandwidthLimit` |
 | `app.homeshield` | `get_subscription()`, `get_profiles()`, `set_profile_internet_blocked(owner_id, blocked=)`, `add_bonus_time(owner_id, minutes=)`, `get_family_time()`, `start_family_time(minutes=, client_macs=)`, `stop_family_time()`, `get_antivirus()` / `set_antivirus(enabled=)`, `get_protection()` / `set_protection()`, `get_antivirus_allow_list()`, `get_allowed_websites()` | `HomeShieldSubscription`, `ParentalProfiles`, `ParentalProfile`, `FamilyTime`, `ProtectionSettings`, `AntivirusAllowList` |
+| `app.smart_home` | `get_iot_devices()`, `get_spaces()`, `get_scenes()`, `run_scene(scene_id)`, `get_scene_history()`, `get_automations()`, `get_automation_history()`, `get_camera_security()` | `IotDevice`, `Space`, `SmartScene`, `AutomationTask`, `SmartActionRun`, `CameraSecurity` |
 | `app.eco` | `get_led()` / `set_led()`, `get_eco_mode()` / `set_eco_mode()`, `get_wifi_schedule()` / `set_wifi_schedule()` | `LedSettings`, `EcoMode`, `WifiSchedule` |
 
 ```python
