@@ -41,6 +41,8 @@ batching live in the protocol pages.
 | [`auth-protocol.md`](./auth-protocol.md) | RSA/AES handshake, login flow, `sign`/`seq`, crypto parameters |
 | [`protocol/transport-and-dispatch.md`](./protocol/transport-and-dispatch.md) | URL layout, `form`/`operation`/`params`, response envelope, error codes, batch requests, plaintext endpoints |
 | [`protocol/cloud-api.md`](./protocol/cloud-api.md) | TP-Link cloud hosts, account API and device passthrough |
+| [`protocol/tmp.md`](./protocol/tmp.md) | The app's TMP protocol over SSH (port 20001): TDP discovery, framing, components, network optimization opcodes |
+| [`protocol/tmp-opcodes.md`](./protocol/tmp-opcodes.md) | Every TMP opcode the Deco app sends, by feature, with how an X20 answered |
 
 ### Endpoints (by functionality)
 
