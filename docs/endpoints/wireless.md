@@ -169,6 +169,13 @@ wifi_schedule, disable it.").
 
 App-only endpoint for auto channel selection (ACS).
 
+> **Not served on recent firmware.** On an X20 v3 running 1.4.0 Build
+> 20260507, `/admin/network_optimize?form=acs_optimize` answers HTTP 404, and
+> `backhaul_optimization` / `get_support` return `error_code=1`. The Deco app
+> runs network optimization over its own TMP protocol (SSH, port 20001)
+> instead. See [`../protocol/tmp.md`](../protocol/tmp.md); the SDK exposes it
+> as `DecoAppClient.optimization`.
+
 **`acs_optimize` read** → `{ "operation": "read" }` — best-channel scan result:
 
 | Field | Meaning |

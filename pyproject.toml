@@ -18,6 +18,7 @@ classifiers = [
 ]
 dependencies = [
     "cryptography>=46.0.7",
+    "paramiko>=3.5",
 ]
 
 [project.urls]
@@ -48,6 +49,7 @@ dev = [
 lint = [
     "ruff>=0.6",
     "mypy>=1.11",
+    "types-paramiko>=5.1.0.20261125",
 ]
 
 [tool.uv]
