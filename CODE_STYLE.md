@@ -150,6 +150,12 @@ The SDK ships a `py.typed` marker so downstream consumers get type info.
   Input validation lives in the service (shared validators in
   `services/_request.py`) and runs before any request is sent. The typed
   readers that predate services stay on `DecoClient` for compatibility.
+- **Features served only over TMP go on `DecoAppClient`.** TMP is the app's
+  own protocol over SSH on port 20001 (`tmp/`, documented in
+  `docs/protocol/tmp.md`). It needs different credentials (the TP-Link ID
+  e-mail) and a separate connection, so its services receive
+  `DecoAppClient.request(opcode, params)` and are exposed as
+  `DecoAppClient` properties (`app.optimization`).
 
 ## Pre-commit hooks
 

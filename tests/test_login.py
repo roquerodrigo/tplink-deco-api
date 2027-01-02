@@ -1,6 +1,7 @@
 """Integration tests against a real Deco router.
 
 Requires reachable hardware plus ``DECO_HOST``, ``DECO_USERNAME``, ``DECO_PASSWORD``
+(and ``DECO_EMAIL``, the TP-Link ID, for the TMP tests, which are read-only)
 in a ``.env`` file. Skipped automatically when ``DECO_PASSWORD`` is missing.
 
 Run with::
@@ -105,3 +106,32 @@ def test_get_client_list() -> None:
         print(f"\n  clients={[c.mac for c in clients]}")
         assert isinstance(clients, list)
         assert all(isinstance(c, ClientDevice) for c in clients)
+
+
+_EMAIL = _ENV.get("DECO_EMAIL", "")
+_needs_email = pytest.mark.skipif(not _EMAIL, reason="DECO_EMAIL not set in .env")
+
+
+@_needs_email
+def test_app_client_negotiates_components() -> None:
+    from tplink_deco_api import DecoAppClient
+
+    with DecoAppClient(_HOST, _EMAIL, _PASSWORD) as app:
+        print(f"\n  device={app.device}")
+        print(f"  components={dict(app.components)}")
+        assert app.components
+
+
+@_needs_email
+def test_app_client_reads_optimization_state() -> None:
+    from tplink_deco_api import DecoAppClient
+
+    with DecoAppClient(_HOST, _EMAIL, _PASSWORD) as app:
+        if app.supports_anti_interference:
+            summary = app.optimization.get_anti_interference_summary()
+            print(f"\n  anti_interference={summary}")
+            assert isinstance(summary.state, str)
+        if app.supports_network_optimization:
+            status = app.optimization.get_status()
+            print(f"\n  network_optimization={status}")
+            assert isinstance(status.status, str)

@@ -37,13 +37,14 @@ class Device:
     support_plc: bool
     oversized_firmware: bool
     nand_flash: bool
+    device_id: str = ""
 
     @classmethod
     def from_api(cls, data: JsonObject) -> Device:
         """Build ``Device`` from a router payload."""
         return cls(
             mac=normalize_mac(get_str(data, "mac")),
-            device_ip=get_str(data, "device_ip"),
+            device_ip=get_str(data, "device_ip") or get_str(data, "ip"),
             device_model=get_str(data, "device_model"),
             device_type=get_str(data, "device_type"),
             role=get_str(data, "role"),
@@ -66,4 +67,5 @@ class Device:
             support_plc=get_bool(data, "support_plc"),
             oversized_firmware=get_bool(data, "oversized_firmware"),
             nand_flash=get_bool(data, "nand_flash"),
+            device_id=get_str(data, "device_id"),
         )
